@@ -1,0 +1,19 @@
+# DBs
+[MongoDB]
+INITDB_COLLECTION = users
+CONNECT_URI = mongodb://<mongodb_user>:<mongodb_password>@localhost:27017?authSource=admin
+
+[Memcached]
+CONNECT_URI = memcache://localhost:11211
+
+
+[Core]
+# Net
+CONNECT_PORT = 8888
+TLS_CERT_PATH = certs/cert.pem
+TLS_KEY_PATH = certs/key.pem
+
+# Features
+ALLOW_REGISTER = true
+ALLOW_CHANGE_PASS = true
+AUTH_METHOD = session
