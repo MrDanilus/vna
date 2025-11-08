@@ -66,4 +66,10 @@ impl Session {
     // TODO: Add error logging
     Ok(())
   }
+
+  pub fn delete(session_uuid: &str, db: memcache::Client) -> Result<(), String> {
+    db.delete(session_uuid)
+      .map_err(|_| "Failed to delete session".to_string())?;
+    Ok(())
+  }
 }

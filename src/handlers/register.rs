@@ -127,6 +127,4 @@ pub async fn register(
       }))
     )
   }
-  // TODO: write auth res return (session id / jwt / re-ac tokens)
-  // TODO: Signatures: https://docs.rs/ring/latest/ring/signature/index.html#signing-and-verifying-with-ed25519
 }

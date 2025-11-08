@@ -6,6 +6,8 @@ use tracing::info;
 mod crypto;
 mod handlers;
 use handlers::{login, register};
+
+use crate::handlers::auth_methods;
 mod models;
 mod utils;
 
@@ -36,6 +38,8 @@ async fn main() -> Result<(), Error> {
     let app = Router::new()
         .route("/login", post(login::login))
         .route("/register", post(register::register))
+        .route("/check-session", post(auth_methods::session::check))
+        .route("/delete-session", post(auth_methods::session::delete))
         .with_state(core_state);
 
     // Define CA
